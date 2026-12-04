@@ -56,20 +56,28 @@ function Contact() {
       return;
     }
     setSubmitting(true);
-    const { error } = await supabase.from("contact_enquiries").insert({
+    const enquiry = {
       name: String(data.get("name") ?? "").trim(),
       phone: String(data.get("phone") ?? "").trim(),
       email: String(data.get("email") ?? "").trim(),
       interest: String(data.get("interest") ?? "") || null,
       source: String(data.get("source") ?? "") || null,
       message: String(data.get("message") ?? "").trim() || null,
-    });
+    };
+    const { error } = await supabase.from("contact_enquiries").insert(enquiry);
     setSubmitting(false);
     if (error) {
       console.error("[contact] enquiry not saved", error.message);
       toast.error(`Sorry, we couldn't send that. Please call ${CLINIC.phoneDisplay} or message us on WhatsApp.`);
       return;
     }
+    // Email the clinic. The enquiry is already saved, so the visitor isn't kept waiting or shown an error if this fails.
+    void fetch("/api/enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(enquiry),
+      keepalive: true,
+    }).catch((err) => console.error("[contact] clinic email not sent", err));
     setSent(true);
     toast.success("Thank you — we'll be in touch within 24 hours.");
     form.reset();

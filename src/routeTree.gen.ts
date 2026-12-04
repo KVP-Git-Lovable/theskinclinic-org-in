@@ -19,6 +19,7 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SkinAiRouteImport } from './routes/skin-ai'
 import { Route as ApiConcernRouteImport } from './routes/api.concern'
+import { Route as ApiEnquiryRouteImport } from './routes/api.enquiry'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
@@ -75,6 +76,11 @@ const ApiConcernRoute = ApiConcernRouteImport.update({
   path: '/api/concern',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiEnquiryRoute = ApiEnquiryRouteImport.update({
+  id: '/api/enquiry',
+  path: '/api/enquiry',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skin-ai': typeof SkinAiRoute
   '/api/concern': typeof ApiConcernRoute
+  '/api/enquiry': typeof ApiEnquiryRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/product/$handle': typeof ProductHandleRoute
   '/treatments/$slug': typeof TreatmentsSlugRoute
@@ -129,6 +136,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skin-ai': typeof SkinAiRoute
   '/api/concern': typeof ApiConcernRoute
+  '/api/enquiry': typeof ApiEnquiryRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/product/$handle': typeof ProductHandleRoute
   '/treatments/$slug': typeof TreatmentsSlugRoute
@@ -147,6 +155,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skin-ai': typeof SkinAiRoute
   '/api/concern': typeof ApiConcernRoute
+  '/api/enquiry': typeof ApiEnquiryRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/product/$handle': typeof ProductHandleRoute
   '/treatments/$slug': typeof TreatmentsSlugRoute
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/skin-ai'
     | '/api/concern'
+    | '/api/enquiry'
     | '/blog/$slug'
     | '/product/$handle'
     | '/treatments/$slug'
@@ -183,6 +193,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/skin-ai'
     | '/api/concern'
+    | '/api/enquiry'
     | '/blog/$slug'
     | '/product/$handle'
     | '/treatments/$slug'
@@ -200,6 +211,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/skin-ai'
     | '/api/concern'
+    | '/api/enquiry'
     | '/blog/$slug'
     | '/product/$handle'
     | '/treatments/$slug'
@@ -218,6 +230,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SkinAiRoute: typeof SkinAiRoute
   ApiConcernRoute: typeof ApiConcernRoute
+  ApiEnquiryRoute: typeof ApiEnquiryRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ProductHandleRoute: typeof ProductHandleRoute
   TreatmentsSlugRoute: typeof TreatmentsSlugRoute
@@ -297,6 +310,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiConcernRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/enquiry': {
+      id: '/api/enquiry'
+      path: '/api/enquiry'
+      fullPath: '/api/enquiry'
+      preLoaderRoute: typeof ApiEnquiryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -346,6 +366,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SkinAiRoute: SkinAiRoute,
   ApiConcernRoute: ApiConcernRoute,
+  ApiEnquiryRoute: ApiEnquiryRoute,
   BlogSlugRoute: BlogSlugRoute,
   ProductHandleRoute: ProductHandleRoute,
   TreatmentsSlugRoute: TreatmentsSlugRoute,
