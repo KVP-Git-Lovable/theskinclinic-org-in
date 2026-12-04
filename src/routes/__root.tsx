@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
 import { WhatsAppFab } from "@/components/whatsapp";
+import { CollectChat } from "@/components/collect-chat";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -123,6 +124,7 @@ function RootComponent() {
       <Outlet />
       <Toaster position="top-center" />
       <WhatsAppFab />
+      <CollectChat />
     </QueryClientProvider>
   );
 }

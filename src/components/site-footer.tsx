@@ -121,7 +121,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-ivory/10">
-        <div className="max-w-7xl mx-auto px-6 pr-24 py-6 flex flex-wrap items-center justify-between gap-4 text-[11.5px] uppercase tracking-[0.25em] opacity-50">
+        <div className="max-w-7xl mx-auto px-6 pt-6 pb-28 flex flex-wrap items-center justify-between gap-4 text-[11.5px] uppercase tracking-[0.25em] opacity-50">
           <span>© {new Date().getFullYear()} The Skin Clinic, Mangaluru. All rights reserved.</span>
         </div>
       </div>

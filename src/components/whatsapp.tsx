@@ -37,7 +37,8 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with The Skin Clinic on WhatsApp"
-      className="group fixed bottom-6 right-6 z-40 flex items-center gap-3 rounded-full bg-sage-dark text-ivory p-4 shadow-xl shadow-navy/25 hover:bg-navy transition-colors"
+      // Bottom left: the chat widget (collect-chat.tsx) takes the bottom right corner.
+      className="group fixed bottom-6 left-3 z-40 flex items-center gap-3 rounded-full bg-sage-dark text-ivory p-3 sm:left-6 sm:p-4 shadow-xl shadow-navy/25 hover:bg-navy transition-colors"
     >
       <WhatsAppIcon className="size-6 shrink-0" />
       <span className="hidden sm:inline text-[11.5px] uppercase tracking-[0.25em] max-w-0 overflow-hidden whitespace-nowrap opacity-0 group-hover:max-w-[12rem] group-hover:opacity-100 transition-all duration-500">

@@ -11,7 +11,8 @@ export const CLINIC = {
   mapEmbed:
     "https://www.google.com/maps?q=The+Skin+Clinic+Vyasa+Rao+Road+Kadri+Kambla+Road+Mangaluru&output=embed",
   whatsappHref:
-    "https://wa.me/919620123030?text=Hello%20Tha%20Skin%20Clinic%2C%20I%27d%20like%20to%20book%20a%20consultation.",
+    "https://wa.me/919620123030?text=Hello%20The%20Skin%20Clinic%2C%20I%27d%20like%20to%20book%20a%20consultation.",
+  collectChatId: "5c9313def406c9439e80aaca",
   addressLines: ["Vyasa Rao Road, Kadri Kambla Road", "Mangaluru, Karnataka 575003"],
   mapHref:
     "https://www.google.com/maps/search/?api=1&query=The+Skin+Clinic+Vyasa+Rao+Road+Kadri+Kambla+Road+Mangaluru",
