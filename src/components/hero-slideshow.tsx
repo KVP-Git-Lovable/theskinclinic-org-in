@@ -64,16 +64,23 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
         );
       })}
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/55 via-transparent to-transparent" />
+      {/* Finish: darkened edges, a deeper base for the caption, and a fine champagne-gold double frame */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(12,20,32,0.38)_100%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/15 via-40% to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-3 border border-[#dcc08a]/70 sm:inset-4" />
+      <div aria-hidden className="pointer-events-none absolute inset-[1.05rem] border border-[#dcc08a]/25 sm:inset-[1.4rem]" />
 
       {/* Caption that re-animates on each slide */}
-      <div key={index} className="absolute bottom-20 left-6 right-6 sm:bottom-24 sm:left-10 sm:right-10 text-ivory animate-fade-up">
-        <p className="text-[11.5px] uppercase tracking-[0.35em] opacity-80 mb-3">{slides[index].eyebrow}</p>
+      <div key={index} className="absolute bottom-20 left-8 right-8 sm:bottom-24 sm:left-12 sm:right-12 text-ivory animate-fade-up [text-shadow:0_2px_14px_rgba(12,20,32,0.55)]">
+        <p className="mb-3 flex items-center gap-3 text-[11.5px] uppercase tracking-[0.35em] text-[#e6cf9f]">
+          <span aria-hidden className="h-px w-8 bg-[#dcc08a]" />
+          {slides[index].eyebrow}
+        </p>
         <p className="font-display text-2xl sm:text-3xl lg:text-4xl leading-tight max-w-md">{slides[index].caption}</p>
       </div>
 
       {/* Progress indicators */}
-      <div className="absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-10 sm:right-10 flex gap-3">
+      <div className="absolute bottom-7 left-8 right-8 sm:bottom-9 sm:left-12 sm:right-12 flex gap-3">
         {slides.map((s, i) => (
           <button
             key={s.src}
@@ -86,7 +93,7 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
             <span className="relative block h-px w-full bg-ivory/35 group-hover:bg-ivory/60 transition-colors overflow-hidden">
               <span
                 key={`${index}-${paused}`}
-                className={`absolute inset-y-0 left-0 bg-ivory ${i === index && !paused ? "hero-progress" : ""}`}
+                className={`absolute inset-y-0 left-0 bg-[#e6cf9f] ${i === index && !paused ? "hero-progress" : ""}`}
                 style={{ width: i < index || (i === index && paused) ? "100%" : i === index ? undefined : "0%" }}
               />
             </span>
