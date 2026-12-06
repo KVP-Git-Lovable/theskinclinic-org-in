@@ -44,12 +44,13 @@ const VALUES = [
 const TEAM = [
   {
     name: "Dr. Vindhya A. Pai",
-    role: "Founder · Consultant Dermatologist",
-    quals: "MBBS, MD (DVL)",
+    role: "Founder · Medical Director & Chief Dermatologist",
+    quals: "MD (Dermatology)",
     photo: drVindhya,
     bio: [
-      "Dr Vindhya Pai is a Dermatologist at KMC Hospital, Dr B R Ambedkar Circle, Mangalore. She is a specialist in the field of Dermatology (Skin, Laser and Surgery). She earned her MBBS degree from Kasturba Medical College, Mangalore in 2010, and then did a preceptorship course at Skin, Laser and Surgery Specialists of New Jersey. Dr Vindhya has done her Masters of Doctorate from Kasturba Medical College, Mangalore.",
-      "She worked in the USA under the world-renowned laser surgeon and Dermatologist Dr David J Goldberg in the speciality field of Cosmetic Dermatology. Dr Vindhya Pai has also done a fellowship on the Dermatoscope, in the study of moles, from Cardiff University, United Kingdom.",
+      "Dr. Vindhya A. Pai is the Medical Director and Chief Dermatologist at The Skin Clinic, Mangaluru. She completed her MD in Dermatology at Kasturba Medical College (KMC), Mangalore, in 2010, and then spent seven years as a senior resident at Government Wenlock Hospital and KMC Hospital, Mangalore.",
+      "She has also trained in laser dermatology abroad, through preceptorships and workshops in New York under Dr. David J. Goldberg and in Milan under Dr. Matteo Clementoni. In 2018 she started The Skin Clinic.",
+      "Her special interests are aesthetic dermatology (acne, pigmentation, ageing skin and body contouring) and paediatric dermatology. Since 2023 the clinic has been recognised by IADVL as a centre for observerships in aesthetic dermatology, and she has taken part as faculty in several workshops and conferences across India.",
     ],
   },
   {
