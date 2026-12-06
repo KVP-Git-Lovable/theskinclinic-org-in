@@ -77,10 +77,10 @@ const TEAM = [
 
 const MILESTONES = [
   { year: "2010", text: "Dr. Vindhya completes her MD in Dermatology at KMC Mangalore." },
-  { year: "2014", text: "Sets up the aesthetic clinic at KMC Hospital; completes a dermoscopy fellowship at Cardiff University." },
-  { year: "2017", text: "Trains in fractional CO2 laser resurfacing in Milan." },
+  { year: "2010–17", text: "Seven years as a senior resident at Government Wenlock Hospital and KMC Hospital, Mangalore." },
+  { year: "Abroad", text: "Preceptorships and workshops in laser dermatology in New York (Dr. David J. Goldberg) and Milan (Dr. Matteo Clementoni)." },
   { year: "2018", text: "The Skin Clinic opens its doors on Kadri Kambla Road, Mangaluru." },
-  { year: "2023", text: "Recognised by IADVL as a centre for observerships in aesthetic dermatology." },
+  { year: "2023", text: "Recognised by IADVL as a centre for observerships in aesthetic dermatology, and still holds this recognition today." },
 ];
 
 function About() {
@@ -146,8 +146,8 @@ function About() {
             rainy weather of the coast, and not treatments copied from other countries.
           </p>
           <p className="leading-relaxed opacity-70 mb-10">
-            Dr. Vindhya A. Pai started the clinic in 2018, after years of work in skin care and cosmetic medicine.
-            We combine proven medical treatment with real listening. Today three dermatologists care for families
+            Dr. Vindhya A. Pai started the clinic in 2018, after seven years as a senior resident in Mangalore and
+            laser training in New York and Milan. We combine proven medical treatment with real listening. Today three dermatologists care for families
             across Mangaluru and the coast.
           </p>
           <ol className="border-l border-navy/15 space-y-6 pl-8">
