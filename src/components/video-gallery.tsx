@@ -30,9 +30,15 @@ export function VideoGallery({ dark = false }: { dark?: boolean }) {
               className="absolute inset-0 size-full"
             >
               <img
-                src={`https://i.ytimg.com/vi/${current.id}/hqdefault.jpg`}
+                key={current.id}
+                // The full-size (1280 × 720) still keeps the picture sharp; older videos without one fall back to the standard still.
+                src={`https://i.ytimg.com/vi/${current.id}/maxresdefault.jpg`}
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (!img.src.endsWith("/hqdefault.jpg")) img.src = `https://i.ytimg.com/vi/${current.id}/hqdefault.jpg`;
+                }}
                 alt=""
-                className="size-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700"
+                className="size-full object-cover opacity-90 group-hover:scale-[1.02] group-hover:opacity-100 transition-all duration-700"
                 loading="lazy"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/10 to-transparent" />
@@ -70,9 +76,10 @@ export function VideoGallery({ dark = false }: { dark?: boolean }) {
                     : "border-navy/10 hover:border-navy/40"
               }`}
             >
-              <span className="relative w-28 shrink-0 aspect-video overflow-hidden bg-black">
+              {/* Upright videos get an upright thumbnail (cropped to the picture itself); widescreen ones keep the wide one. */}
+              <span className={`relative shrink-0 overflow-hidden bg-black ${v.vertical ? "mx-[1.1rem] aspect-[9/16] w-9" : "aspect-video w-28"}`}>
                 <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" className="size-full object-cover" loading="lazy" />
-                <Play className="absolute inset-0 m-auto size-5 text-ivory drop-shadow" fill="currentColor" />
+                <Play className="absolute inset-0 m-auto size-4 text-ivory drop-shadow" fill="currentColor" />
               </span>
               <span className="min-w-0">
                 <span className="block text-[11.5px] uppercase tracking-[0.2em] opacity-60">{v.tag}</span>
