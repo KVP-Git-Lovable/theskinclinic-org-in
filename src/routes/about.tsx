@@ -192,7 +192,7 @@ function About() {
         <div className="grid md:grid-cols-2 gap-x-10 gap-y-14">
           {TEAM.map((d, i) => (
             <article key={d.name} className={`grid grid-cols-5 gap-6 group ${TEAM.length % 2 === 1 && i === TEAM.length - 1 ? "md:col-span-2 md:mx-auto md:w-[calc(50%-1.25rem)]" : ""}`}>
-              <div className="col-span-2 aspect-[4/5] bg-mist/60 overflow-hidden">
+              <div className="col-span-2 self-start aspect-[4/5] bg-mist/60 overflow-hidden">
                 <img
                   src={d.photo}
                   alt={d.name}
@@ -200,7 +200,7 @@ function About() {
                   loading="lazy"
                 />
               </div>
-              <div className="col-span-3 flex flex-col justify-center">
+              <div className="col-span-3 flex flex-col justify-start">
                 <h3 className="font-display text-2xl leading-tight">{d.name}</h3>
                 <p className="text-[11.5px] uppercase tracking-[0.18em] text-sage-dark mt-2">{d.role}</p>
                 <p className="text-xs opacity-60 mt-1">{d.quals}</p>
