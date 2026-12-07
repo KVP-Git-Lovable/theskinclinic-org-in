@@ -6,6 +6,8 @@ import { Reveal } from "@/components/reveal";
 import { ServiceCover } from "@/components/service-cover";
 import { CLINIC } from "@/lib/clinic";
 import { SERVICES, getCategory, getService } from "@/lib/services";
+import { ServiceDetails } from "@/components/service-details";
+import { getServiceDetail } from "@/lib/service-details";
 
 export const Route = createFileRoute("/treatments/$slug")({
   loader: ({ params }) => {
@@ -45,6 +47,7 @@ function ServicePage() {
   const { slug } = Route.useParams();
   const s = getService(slug)!;
   const cat = getCategory(s.category);
+  const detail = getServiceDetail(s.slug);
   const related = SERVICES.filter((r) => r.category === s.category && r.slug !== s.slug).slice(0, 3);
 
   const facts = [
@@ -121,6 +124,8 @@ function ServicePage() {
               ))}
             </ol>
           </Reveal>
+
+          {detail && <ServiceDetails service={s} detail={detail} />}
 
           <Reveal>
             <p className="flex gap-3 border-l-2 border-sage bg-mist/50 p-5 text-sm leading-relaxed opacity-80">
