@@ -29,13 +29,16 @@ test("appointment emails default to the clinic sender and Gmail recipient", asyn
     expect(email.from).toBe("The Skin Clinic <contact@theskinclinic.org.in>");
     expect(email.to).toEqual(["henstonkvp@gmail.com"]);
     expect(email.reply_to).toBe("patient@example.com");
+    expect(email.text).toContain("Phone: 09620123030\nEmail: patient@example.com");
+    expect(email.text).not.toContain("WhatsApp:");
+    expect(email.text).not.toContain("wa.me/");
     return Response.json({ id: "test-email" });
   });
   globalThis.fetch = send;
   const response = await handleEnquiry(new Request("http://localhost:8080/api/enquiry", {
     method: "POST",
     headers: { "Content-Type": "application/json", Origin: "http://localhost:8080" },
-    body: JSON.stringify({ name: "Test Patient", phone: "9620123030", email: "patient@example.com" }),
+    body: JSON.stringify({ name: "Test Patient", phone: "09620123030", email: "patient@example.com" }),
   }));
   expect(send).toHaveBeenCalledTimes(1);
   expect(response.status).toBe(200);

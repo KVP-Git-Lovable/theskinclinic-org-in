@@ -26,11 +26,6 @@ let recent: number[] = [];
 
 const oneLine = (value: string) => value.replace(/\s+/g, " ").trim();
 
-function whatsappLink(phone: string) {
-  const digits = phone.replace(/\D/g, "").replace(/^0+/, "");
-  return `https://wa.me/${digits.length === 10 ? `91${digits}` : digits}`;
-}
-
 const reply = (status: number, sent: boolean) => Response.json({ sent }, { status });
 
 export async function handleEnquiry(request: Request): Promise<Response> {
@@ -58,7 +53,6 @@ export async function handleEnquiry(request: Request): Promise<Response> {
     "",
     `Name: ${oneLine(e.name)}`,
     `Phone: ${oneLine(e.phone)}`,
-    `WhatsApp: ${whatsappLink(e.phone)}`,
     `Email: ${e.email}`,
     `Interested in: ${e.interest || "Not given"}`,
     `Found us through: ${e.source || "Not given"}`,
