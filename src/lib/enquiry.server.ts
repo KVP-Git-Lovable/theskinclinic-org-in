@@ -6,7 +6,7 @@ import { z } from "zod";
  *
  * Server secrets:
  *   RESEND_API_KEY  required
- *   ENQUIRY_TO      optional, defaults to henstonkvp@gmail.com
+ *   ENQUIRY_TO      optional, defaults to theskinclinic30@gmail.com
  *   ENQUIRY_FROM    optional, defaults to The Skin Clinic <contact@theskinclinic.org.in>
  * The sender domain must be verified in Resend before delivery.
  */
@@ -68,7 +68,7 @@ export async function handleEnquiry(request: Request): Promise<Response> {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: process.env.ENQUIRY_FROM || "The Skin Clinic <contact@theskinclinic.org.in>",
-      to: [process.env.ENQUIRY_TO || "henstonkvp@gmail.com"],
+      to: [process.env.ENQUIRY_TO || "theskinclinic30@gmail.com"],
       reply_to: e.email,
       subject: `Appointment request: ${oneLine(e.name)} (${oneLine(e.phone)})`,
       text,
