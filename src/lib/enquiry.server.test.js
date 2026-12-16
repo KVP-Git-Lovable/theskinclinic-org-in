@@ -27,7 +27,7 @@ test("appointment emails default to the clinic sender and Gmail recipient", asyn
   const send = mock(async (_input, init) => {
     const email = JSON.parse(String(init?.body));
     expect(email.from).toBe("The Skin Clinic <contact@theskinclinic.org.in>");
-    expect(email.to).toEqual(["theskinclinic30@gmail.com"]);
+    expect(email.to).toEqual(["henstonkvp@gmail.com"]);
     expect(email.reply_to).toBe("patient@example.com");
     return Response.json({ id: "test-email" });
   });
