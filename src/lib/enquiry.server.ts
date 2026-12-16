@@ -7,8 +7,9 @@ import { CLINIC } from "@/lib/clinic";
  *
  * Server secrets:
  *   RESEND_API_KEY  required
- *   ENQUIRY_TO      optional, defaults to the clinic's email
- *   ENQUIRY_FROM    optional, set once the clinic's domain is verified in Resend
+ *   ENQUIRY_TO      optional, defaults to theskinclinic30@gmail.com
+ *   ENQUIRY_FROM    optional, defaults to The Skin Clinic <contact@theskinclinic.org.in>
+ * The sender domain must be verified in Resend before delivery.
  */
 const enquirySchema = z.object({
   name: z.string().trim().min(1).max(120),
@@ -73,7 +74,7 @@ export async function handleEnquiry(request: Request): Promise<Response> {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.ENQUIRY_FROM || "The Skin Clinic Website <onboarding@resend.dev>",
+      from: process.env.ENQUIRY_FROM || "The Skin Clinic <contact@theskinclinic.org.in>",
       to: [process.env.ENQUIRY_TO || CLINIC.email],
       reply_to: e.email,
       subject: `Appointment request: ${oneLine(e.name)} (${oneLine(e.phone)})`,
