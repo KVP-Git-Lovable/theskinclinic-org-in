@@ -21,6 +21,7 @@ export type Database = {
           message: string
           status: number
         }
+        ComputedFields: never
         Insert: {
           blocked_at?: string
           id: string
@@ -47,6 +48,7 @@ export type Database = {
           source: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
