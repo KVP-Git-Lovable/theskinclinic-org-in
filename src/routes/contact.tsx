@@ -36,10 +36,17 @@ const QUICK = [
 
 const FIND_US = ["Google search", "Instagram", "Facebook", "YouTube", "Friend or family", "Passed by the clinic", "Other"];
 
+const INTERESTS = [
+  "Skin consultation",
+  "Laser hair reduction",
+  "Acne / scar treatment",
+  "Pigmentation / melasma",
+  "Aesthetic / anti-ageing",
+];
+
+const label = "mb-2 block text-[11.5px] uppercase tracking-[0.2em] text-navy/70";
 const field =
-  "peer w-full bg-transparent border-b border-navy/25 pt-6 pb-2 outline-none transition-colors focus:border-sage placeholder-transparent";
-const floating =
-  "pointer-events-none absolute left-0 top-1.5 text-[11.5px] uppercase tracking-widest opacity-60 transition-all peer-placeholder-shown:top-6 peer-placeholder-shown:text-sm peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal peer-focus:top-1.5 peer-focus:text-[11.5px] peer-focus:uppercase peer-focus:tracking-widest peer-focus:text-sage peer-focus:opacity-100";
+  "w-full border border-navy/15 bg-ivory/60 px-4 py-3.5 outline-none transition-colors placeholder:text-navy/35 focus:border-sage focus:bg-white focus:ring-2 focus:ring-sage/25";
 
 function Contact() {
   const [sent, setSent] = useState(false);
@@ -139,101 +146,141 @@ function Contact() {
       </section>
 
       {/* Form + map */}
-      <section className="max-w-7xl mx-auto px-6 pb-28 grid lg:grid-cols-12 gap-14">
-        <Reveal className="lg:col-span-6">
-          <p className="text-[12.5px] uppercase tracking-[0.4em] opacity-50 mb-4">Drop a line</p>
-          <h2 className="font-display text-4xl md:text-[3.5rem] mb-10">Book a consultation</h2>
-          <form onSubmit={handleSubmit} className="space-y-7">
-            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-            <div className="relative">
-              <input id="name" name="name" required maxLength={120} type="text" placeholder="Name" autoComplete="name" className={field} />
-              <label htmlFor="name" className={floating}>May I know your name?</label>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-7">
-              <div className="relative">
-                <input id="phone" name="phone" required minLength={5} maxLength={30} type="tel" placeholder="Phone" autoComplete="tel" className={field} />
-                <label htmlFor="phone" className={floating}>Phone number</label>
-              </div>
-              <div className="relative">
-                <input id="email" name="email" required maxLength={200} type="email" placeholder="Email" autoComplete="email" className={field} />
-                <label htmlFor="email" className={floating}>Email address</label>
-              </div>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-7">
-              <div>
-                <label htmlFor="interest" className="text-[11.5px] uppercase tracking-widest opacity-60 block">Interested in</label>
-                <select id="interest" name="interest" className="w-full bg-transparent border-b border-navy/25 py-3 outline-none transition-colors focus:border-sage">
-                  <option>Skin consultation</option>
-                  <option>Laser hair reduction</option>
-                  <option>Acne / scar treatment</option>
-                  <option>Pigmentation / melasma</option>
-                  <option>Aesthetic / anti-ageing</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="source" className="text-[11.5px] uppercase tracking-widest opacity-60 block">How did you find us?</label>
-                <select id="source" name="source" className="w-full bg-transparent border-b border-navy/25 py-3 outline-none transition-colors focus:border-sage">
-                  {FIND_US.map((o) => (
-                    <option key={o}>{o}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            <div className="relative">
-              <textarea id="message" name="message" maxLength={2000} rows={4} placeholder="Message" className={`${field} resize-none`} />
-              <label htmlFor="message" className={floating}>Anything else you'd like us to know?</label>
-            </div>
-            <button
-              type="submit"
-              disabled={sent || submitting}
-              className="group relative inline-flex items-center gap-3 overflow-hidden bg-navy text-ivory px-12 py-4 text-[12.5px] uppercase tracking-[0.25em] transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 disabled:opacity-60 before:absolute before:inset-0 before:origin-left before:scale-x-0 before:bg-sage-dark before:transition-transform before:duration-500 hover:before:scale-x-100 [&>*]:relative [&>*]:z-10"
-            >
-              {submitting ? (
-                <>Sending…</>
-              ) : sent ? (
-                <>
-                  <CheckCircle2 className="size-4" /> Sent — thank you
-                </>
-              ) : (
-                <>
-                  Request appointment <Send className="size-3.5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
-                </>
-              )}
-            </button>
-          </form>
-        </Reveal>
+      <section id="book" className="scroll-mt-24 bg-mist/40 py-20 md:py-24">
+        <div className="max-w-7xl mx-auto px-6 grid items-start lg:grid-cols-12 gap-8">
+          <Reveal className="lg:col-span-7">
+            <div className="border border-navy/10 border-t-4 border-t-[#dcc08a] bg-white p-6 sm:p-10 shadow-xl shadow-navy/5">
+              <p className="text-[12.5px] uppercase tracking-[0.4em] text-sage-dark mb-3">Appointments</p>
+              <h2 className="font-display text-4xl md:text-5xl">Book a consultation</h2>
+              <p className="mt-3 leading-relaxed opacity-70">
+                Tell us a little about your concern and the clinic team will call you to fix a time.
+              </p>
 
-        <Reveal className="lg:col-span-6" delay={150}>
-          <div className="group relative aspect-[4/3] overflow-hidden border border-navy/15 shadow-sm">
-            <iframe
-              title="The Skin Clinic on Google Maps"
-              src={CLINIC.mapEmbed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 size-full border-0 grayscale-[60%] transition-all duration-700 group-hover:grayscale-0"
-              allowFullScreen
-            />
-          </div>
-          <div className="mt-6 grid sm:grid-cols-2 gap-px bg-navy/10 border border-navy/10">
-            <div className="bg-ivory p-7">
-              <MapPin className="size-5 text-sage mb-4" strokeWidth={1.25} />
-              <p className="text-[11.5px] uppercase tracking-[0.25em] opacity-50 mb-3">Visit us</p>
-              {CLINIC.addressLines.map((l) => (
-                <p key={l} className="leading-relaxed">{l}</p>
-              ))}
-              <a href={CLINIC.mapHref} target="_blank" rel="noreferrer" className="mt-3 inline-block text-[12.5px] uppercase tracking-[0.2em] text-sage-dark hover:text-navy transition-colors">
-                Get directions →
-              </a>
+              <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+                <div>
+                  <label htmlFor="name" className={label}>Your name</label>
+                  <input id="name" name="name" required maxLength={120} type="text" placeholder="Full name" autoComplete="name" className={field} />
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="phone" className={label}>Phone number</label>
+                    <input id="phone" name="phone" required minLength={5} maxLength={30} type="tel" placeholder="Mobile number" autoComplete="tel" className={field} />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className={label}>Email address</label>
+                    <input id="email" name="email" required maxLength={200} type="email" placeholder="you@example.com" autoComplete="email" className={field} />
+                  </div>
+                </div>
+
+                <fieldset>
+                  <legend className={label}>I'm interested in</legend>
+                  <div className="flex flex-wrap gap-2.5">
+                    {INTERESTS.map((o, i) => (
+                      <label key={o} className="cursor-pointer">
+                        <input type="radio" name="interest" value={o} defaultChecked={i === 0} className="peer sr-only" />
+                        <span className="block rounded-full border border-navy/20 px-4 py-2.5 text-sm transition-colors hover:border-sage peer-checked:border-navy peer-checked:bg-navy peer-checked:text-ivory peer-focus-visible:ring-2 peer-focus-visible:ring-sage peer-focus-visible:ring-offset-2">
+                          {o}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <div>
+                  <label htmlFor="source" className={label}>How did you find us?</label>
+                  <select id="source" name="source" className={field}>
+                    {FIND_US.map((o) => (
+                      <option key={o}>{o}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="message" className={label}>
+                    Anything else you'd like us to know? <span className="normal-case tracking-normal opacity-70">(optional)</span>
+                  </label>
+                  <textarea id="message" name="message" maxLength={2000} rows={4} placeholder="Your concern, preferred day or time…" className={`${field} resize-none`} />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={sent || submitting}
+                  className="group flex w-full items-center justify-center gap-3 bg-navy px-8 py-5 text-[12.5px] uppercase tracking-[0.25em] text-ivory transition-all duration-300 hover:bg-sage-dark hover:shadow-xl disabled:opacity-60"
+                >
+                  {submitting ? (
+                    <>Sending…</>
+                  ) : sent ? (
+                    <>
+                      <CheckCircle2 className="size-4" /> Sent — thank you
+                    </>
+                  ) : (
+                    <>
+                      Request appointment <Send className="size-3.5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+                    </>
+                  )}
+                </button>
+
+                <p className="text-center text-sm opacity-70">
+                  Prefer to talk?{" "}
+                  <a href={CLINIC.phoneHref} className="underline underline-offset-4 hover:text-sage-dark">Call us</a> or{" "}
+                  <a href={CLINIC.whatsappHref} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-sage-dark">message us on WhatsApp</a>.
+                </p>
+              </form>
             </div>
-            <div className="bg-ivory p-7">
-              <Clock className="size-5 text-sage mb-4" strokeWidth={1.25} />
-              <p className="text-[11.5px] uppercase tracking-[0.25em] opacity-50 mb-3">Hours</p>
-              <p className="leading-relaxed">{CLINIC.hoursDay}</p>
-              <p className="leading-relaxed">{CLINIC.hoursTime}</p>
-              <p className="mt-3 text-sm opacity-60">{CLINIC.phoneDisplay} · {CLINIC.phone2Display}</p>
+          </Reveal>
+
+          <Reveal className="lg:col-span-5 lg:sticky lg:top-28" delay={150}>
+            <div className="overflow-hidden bg-navy text-ivory shadow-xl shadow-navy/10">
+              <div className="relative aspect-[4/3]">
+                <iframe
+                  title="The Skin Clinic on Google Maps"
+                  src={CLINIC.mapEmbed}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 size-full border-0"
+                  allowFullScreen
+                />
+              </div>
+              <div className="space-y-7 p-8">
+                <div className="flex gap-4">
+                  <MapPin className="size-5 mt-1 shrink-0 text-[#dcc08a]" strokeWidth={1.5} />
+                  <div>
+                    <p className="text-[11.5px] uppercase tracking-[0.25em] opacity-55 mb-2">Visit us</p>
+                    {CLINIC.addressLines.map((l) => (
+                      <p key={l} className="leading-relaxed">{l}</p>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex gap-4 border-t border-ivory/15 pt-7">
+                  <Clock className="size-5 mt-1 shrink-0 text-[#dcc08a]" strokeWidth={1.5} />
+                  <div>
+                    <p className="text-[11.5px] uppercase tracking-[0.25em] opacity-55 mb-2">Hours</p>
+                    <p className="leading-relaxed">{CLINIC.hoursDay}, {CLINIC.hoursTime}</p>
+                  </div>
+                </div>
+                <div className="flex gap-4 border-t border-ivory/15 pt-7">
+                  <Phone className="size-5 mt-1 shrink-0 text-[#dcc08a]" strokeWidth={1.5} />
+                  <div>
+                    <p className="text-[11.5px] uppercase tracking-[0.25em] opacity-55 mb-2">Phone</p>
+                    <a href={CLINIC.phoneHref} className="block leading-relaxed hover:text-[#dcc08a]">{CLINIC.phoneDisplay}</a>
+                    <a href={CLINIC.phone2Href} className="block leading-relaxed hover:text-[#dcc08a]">{CLINIC.phone2Display}</a>
+                  </div>
+                </div>
+                <a
+                  href={CLINIC.mapHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-center gap-3 border border-ivory/30 px-6 py-4 text-[12.5px] uppercase tracking-[0.25em] transition-colors hover:bg-ivory hover:text-navy"
+                >
+                  Get directions <ArrowUpRight className="size-3.5" />
+                </a>
+              </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
 
       {/* Careers */}
