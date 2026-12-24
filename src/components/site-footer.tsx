@@ -110,10 +110,6 @@ export function SiteFooter() {
                 <a href={`mailto:${CLINIC.email}`} className={`${linkCls} break-all`}>
                   {CLINIC.email}
                 </a>
-                <br />
-                <a href={`mailto:${CLINIC.email2}`} className={`${linkCls} break-all`}>
-                  {CLINIC.email2}
-                </a>
               </span>
             </li>
           </ul>
