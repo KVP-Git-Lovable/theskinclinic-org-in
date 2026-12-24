@@ -241,3 +241,20 @@
 @media (prefers-reduced-motion: reduce) {
   .ai-drift, .ai-drift-slow { animation: none; }
 }
+
+/* Book a consultation: drifting glows, a light that travels round the card edges, and a gold shimmer. */
+@property --book-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes book-drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(4rem, 3rem) scale(1.18); } }
+@keyframes book-spin { to { --book-angle: 360deg; } }
+@keyframes book-slide { to { background-position: -200% 0; } }
+.book-aurora { animation: book-drift 18s ease-in-out infinite; }
+.book-ring {
+  background: conic-gradient(from var(--book-angle), rgba(220, 192, 138, 0.25), #f4dfae, rgba(220, 192, 138, 0.25), #9dc1a5, rgba(220, 192, 138, 0.25), #e7a9a0, rgba(220, 192, 138, 0.25));
+  animation: book-spin 7s linear infinite;
+}
+.book-shine, .book-button {
+  background: linear-gradient(100deg, #dcc08a, #fff1c9, #e7a9a0, #dcc08a) 0 0 / 200% 100%;
+  animation: book-slide 5s linear infinite;
+}
+.book-shine { -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.1em; }
+@media (prefers-reduced-motion: reduce) { .book-aurora, .book-ring, .book-shine, .book-button { animation: none; } }
