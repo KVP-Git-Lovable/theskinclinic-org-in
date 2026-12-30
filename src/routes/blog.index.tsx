@@ -6,7 +6,8 @@ import { Reveal } from "@/components/reveal";
 import { BlogVideoCard } from "@/components/blog-video-card";
 import { CoastalDay } from "@/components/coastal-day";
 import { TopicRows } from "@/components/topic-rows";
-import { BLOG_POSTS, formatPostDate, type BlogPost } from "@/lib/blog";
+import { formatPostDate, type BlogPost } from "@/lib/blog";
+import { allPosts, fetchPublishedRows } from "@/lib/published";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/blog/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: async () => ({ rows: await fetchPublishedRows() }),
   component: BlogIndex,
 });
 
@@ -44,8 +46,9 @@ function PostCover({ post, className = "", eager = false }: { post: BlogPost; cl
 }
 
 function BlogIndex() {
-  const videoPosts = BLOG_POSTS.filter((p) => p.video);
-  const [featured, ...rest] = BLOG_POSTS.filter((p) => !p.video);
+  const posts = allPosts(Route.useLoaderData().rows);
+  const videoPosts = posts.filter((p) => p.video);
+  const [featured, ...rest] = posts.filter((p) => !p.video);
   return (
     <div className="min-h-screen bg-ivory text-navy overflow-x-hidden">
       <SiteHeader />

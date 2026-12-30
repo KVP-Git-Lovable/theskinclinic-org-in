@@ -10,7 +10,13 @@ import imgAcne from "@/assets/blog/medical-acne-treatment.jpg";
 export type Block =
   | { type: "h"; text: string }
   | { type: "p"; text: string }
-  | { type: "ul"; items: string[] };
+  | { type: "ul"; items: string[] }
+  // Used by posts published from the clinic app (see lib/published.ts).
+  | { type: "rich"; spans: { text: string; bold?: boolean; to?: string }[] }
+  | { type: "list"; items: { text: string; bold?: boolean; to?: string }[][] }
+  | { type: "table"; rows: string[][] }
+  | { type: "img"; src: string; alt: string }
+  | { type: "faq"; items: { q: string; a: string }[] };
 
 export interface BlogVideo {
   /** Vertical (9:16) clip from the clinic. */
@@ -23,6 +29,8 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
+  /** The excerpt is only the opening words of the text, so do not repeat it above the article. */
+  hideLead?: boolean;
   category: string;
   author: string;
   date: string; // ISO yyyy-mm-dd

@@ -4,25 +4,33 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Clock, Volume2 } from "lucide-reac
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Reveal } from "@/components/reveal";
-import { BLOG_POSTS, formatPostDate, getPost, type BlogPost } from "@/lib/blog";
+import { PostBody } from "@/components/post-body";
+import { formatPostDate, getPost, type BlogPost } from "@/lib/blog";
+import { allPosts, fetchPublishedRow, fetchPublishedRows } from "@/lib/published";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
-    const post = getPost(params.slug);
-    if (!post) throw notFound();
-    return { slug: post.slug };
+  loader: async ({ params }) => {
+    const row = await fetchPublishedRow(params.slug);
+    if (!row && !getPost(params.slug)) throw notFound();
+    // Plain data only: posts carry icons, so they are built in the component.
+    return { rows: await fetchPublishedRows() };
   },
-  head: ({ params }) => {
-    const post = getPost(params.slug);
-    const title = post ? `${post.title} | The Skin Clinic Mangaluru` : "Article | The Skin Clinic";
+  head: ({ params, loaderData }) => {
+    const rows = loaderData?.rows ?? [];
+    const row = rows.find((r) => r.slug === params.slug);
+    const post = allPosts(rows).find((p) => p.slug === params.slug);
+    const title = row?.seo_title || (post ? `${post.title} | The Skin Clinic Mangaluru` : "Article | The Skin Clinic");
+    const description = row?.seo_description || post?.excerpt || "";
+    const image = row?.pictures?.[0]?.src;
     return {
       meta: [
         { title },
-        { name: "description", content: post?.excerpt ?? "" },
+        { name: "description", content: description },
         { property: "og:title", content: title },
-        { property: "og:description", content: post?.excerpt ?? "" },
+        { property: "og:description", content: description },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
+        ...(image ? [{ property: "og:image", content: image }] : []),
       ],
     };
   },
@@ -55,36 +63,6 @@ function ReadingProgress() {
   return (
     <div className="fixed top-0 left-0 z-[60] h-0.5 w-full bg-transparent" aria-hidden>
       <div className="h-full bg-sage transition-[width] duration-100" style={{ width: `${pct}%` }} />
-    </div>
-  );
-}
-
-function PostBody({ post }: { post: BlogPost }) {
-  return (
-    <div className="space-y-6 text-lg leading-[1.8] opacity-85">
-      {post.body.map((b, i) => {
-        if (b.type === "h")
-          return (
-            <Reveal key={i}>
-              <h2 className="font-display text-3xl md:text-[2.5rem] text-navy pt-6">{b.text}</h2>
-            </Reveal>
-          );
-        if (b.type === "ul")
-          return (
-            <Reveal key={i}>
-              <ul className="space-y-3 border-l-2 border-sage pl-6">
-                {b.items.map((it) => (
-                  <li key={it}>{it}</li>
-                ))}
-              </ul>
-            </Reveal>
-          );
-        return (
-          <Reveal key={i}>
-            <p>{b.text}</p>
-          </Reveal>
-        );
-      })}
     </div>
   );
 }
@@ -187,9 +165,10 @@ function VideoStory({ post, related }: { post: BlogPost; related: BlogPost[] }) 
 
 function BlogPostPage() {
   const { slug } = Route.useParams();
-  const post = getPost(slug)!;
+  const posts = allPosts(Route.useLoaderData().rows);
+  const post = posts.find((p) => p.slug === slug) ?? posts[0]!;
   const videoFirst = (a: BlogPost, b: BlogPost) => Number(!!b.video) - Number(!!a.video);
-  const related = BLOG_POSTS.filter((p) => p.slug !== post.slug)
+  const related = posts.filter((p) => p.slug !== post.slug)
     .sort(post.video ? videoFirst : (a, b) => videoFirst(b, a))
     .slice(0, post.video ? 3 : 2);
 
@@ -221,32 +200,8 @@ function BlogPostPage() {
       )}
 
       <article className="max-w-3xl mx-auto px-6 py-20">
-        <p className="font-display text-2xl md:text-3xl leading-snug text-sage-dark mb-12">{post.excerpt}</p>
-        <div className="space-y-6 text-lg leading-[1.8] opacity-85">
-          {post.body.map((b, i) => {
-            if (b.type === "h")
-              return (
-                <Reveal key={i}>
-                  <h2 className="font-display text-3xl md:text-[2.5rem] text-navy pt-6">{b.text}</h2>
-                </Reveal>
-              );
-            if (b.type === "ul")
-              return (
-                <Reveal key={i}>
-                  <ul className="space-y-3 border-l-2 border-sage pl-6">
-                    {b.items.map((it) => (
-                      <li key={it}>{it}</li>
-                    ))}
-                  </ul>
-                </Reveal>
-              );
-            return (
-              <Reveal key={i}>
-                <p>{b.text}</p>
-              </Reveal>
-            );
-          })}
-        </div>
+        {!post.hideLead && <p className="font-display text-2xl md:text-3xl leading-snug text-sage-dark mb-12">{post.excerpt}</p>}
+        <PostBody post={post} />
 
         <Reveal>
           <div className="mt-20 bg-navy text-ivory p-10 md:p-14 text-center">
