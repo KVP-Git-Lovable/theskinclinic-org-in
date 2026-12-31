@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { Reveal } from "@/components/reveal";
 import { CLINIC } from "@/lib/clinic";
 import { supabase } from "@/integrations/supabase/client";
+import { NAME_HELP, PHONE_HELP, isValidName, isValidPhone } from "@/lib/enquiry-rules";
 import clinicStreet from "@/assets/clinic/clinic-street.jpg";
 
 export const Route = createFileRoute("/contact")({
@@ -59,6 +60,16 @@ function Contact() {
     if (String(data.get("website") ?? "").trim() !== "") {
       setSent(true);
       form.reset();
+      return;
+    }
+    const invalid = !isValidName(String(data.get("name") ?? ""))
+      ? (["name", NAME_HELP] as const)
+      : !isValidPhone(String(data.get("phone") ?? ""))
+        ? (["phone", PHONE_HELP] as const)
+        : null;
+    if (invalid) {
+      toast.error(invalid[1]);
+      form.querySelector<HTMLInputElement>(`#${invalid[0]}`)?.focus();
       return;
     }
     setSubmitting(true);
@@ -170,12 +181,12 @@ function Contact() {
                   <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <div className="relative">
                     <input id="name" name="name" required maxLength={120} type="text" placeholder="Name" autoComplete="name" className={field} />
-                    <label htmlFor="name" className={floating}>May I know your name?</label>
+                    <label htmlFor="name" className={floating}>May I know your name? *</label>
                   </div>
                   <div className="grid gap-7 sm:grid-cols-2">
                     <div className="relative">
-                      <input id="phone" name="phone" required minLength={5} maxLength={30} type="tel" placeholder="Phone" autoComplete="tel" className={field} />
-                      <label htmlFor="phone" className={floating}>Phone number</label>
+                      <input id="phone" name="phone" required minLength={10} maxLength={20} type="tel" inputMode="tel" placeholder="Phone" autoComplete="tel" className={field} />
+                      <label htmlFor="phone" className={floating}>Phone number *</label>
                     </div>
                     <div className="relative">
                       <input id="email" name="email" required maxLength={200} type="email" placeholder="Email" autoComplete="email" className={field} />

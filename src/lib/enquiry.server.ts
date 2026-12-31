@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isValidName, isValidPhone } from "./enquiry-rules";
 
 /**
  * Emails a new contact-form enquiry to the clinic through Resend (https://resend.com).
@@ -11,8 +12,8 @@ import { z } from "zod";
  * The sender domain must be verified in Resend before delivery.
  */
 const enquirySchema = z.object({
-  name: z.string().trim().min(1).max(120),
-  phone: z.string().trim().min(5).max(30),
+  name: z.string().trim().max(120).refine(isValidName),
+  phone: z.string().trim().max(30).refine(isValidPhone),
   email: z.string().trim().email().max(200),
   interest: z.string().trim().max(100).nullish(),
   source: z.string().trim().max(100).nullish(),
